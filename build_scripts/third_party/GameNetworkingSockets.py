@@ -71,7 +71,7 @@ def main():
 
 			print_msg("Building GameNetworkingSockets...")
 			mkdir("build",cd=True)
-			subprocess.run(["cmake","-G","Ninja","-DBUILD_EXAMPLES=OFF", "-DBUILD_TESTS=OFF", "-DUSE_STEAMWEBRTC=ON", "-DCMAKE_BUILD_TYPE=" +build_config_tp,".."], check=True, env=env)
+			subprocess.run(["cmake", "-G", "Ninja", "-DProtobuf_USE_STATIC_LIBS=ON", "-DBUILD_EXAMPLES=OFF", "-DBUILD_TESTS=OFF", "-DUSE_STEAMWEBRTC=ON", "-DCMAKE_BUILD_TYPE=" +build_config_tp,".."], check=True, env=env)
 			subprocess.run(["ninja"], check=True, env=env)
 
 		copy_prebuilt_binaries(gns_root +"/build/src/", "GameNetworkingSockets")
