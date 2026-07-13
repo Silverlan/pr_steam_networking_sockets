@@ -20,7 +20,7 @@ def main():
 	
 	# Download
 	os.chdir(deps_dir)
-	commit_sha = "517fff0cf6866ba163f4f016b0ef28f365c06c05"
+	commit_sha = "f4525e39ee10f6b45181fd92d01fee75f7d71756"
 	gns_root = os.getcwd() +"/GameNetworkingSockets"
 	if not check_repository_commit(gns_root, commit_sha, "GameNetworkingSockets"): 
 		if not Path(gns_root).is_dir():
@@ -71,11 +71,12 @@ def main():
 
 			print_msg("Building GameNetworkingSockets...")
 			mkdir("build",cd=True)
-			subprocess.run(["cmake", "-G", "Ninja", "-DProtobuf_USE_STATIC_LIBS=ON", "-DBUILD_EXAMPLES=OFF", "-DBUILD_TESTS=OFF", "-DUSE_STEAMWEBRTC=ON", "-DCMAKE_BUILD_TYPE=" +build_config_tp,".."], check=True, env=env)
+			subprocess.run(["cmake", "-G", "Ninja", "-DProtobuf_USE_STATIC_LIBS=ON", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON", "-DBUILD_SHARED_LIB=OFF", "-DBUILD_EXAMPLES=OFF", "-DBUILD_TESTS=OFF", "-DUSE_STEAMWEBRTC=ON", "-DCMAKE_BUILD_TYPE=" +build_config_tp,".."], check=True, env=env)
 			subprocess.run(["ninja"], check=True, env=env)
 
 		copy_prebuilt_binaries(gns_root +"/build/src/", "GameNetworkingSockets")
-		copy_prebuilt_binaries(gns_root +"/build/bin/", "GameNetworkingSockets")
+		if platform == "win32":
+			copy_prebuilt_binaries(gns_root +"/build/bin/", "GameNetworkingSockets")
 		copy_prebuilt_headers(gns_root +"/include/", "GameNetworkingSockets")
 
 if __name__ == "__main__":

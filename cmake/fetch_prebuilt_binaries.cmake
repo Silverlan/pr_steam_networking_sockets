@@ -1,6 +1,6 @@
 include("${CMAKE_SOURCE_DIR}/cmake/install_helper.cmake")
 
-set(version "517fff")
+set(version "2026-07-13")
 set(base_url "https://github.com/Silverlan/GameNetworkingSockets_prebuilt/releases/download")
 set(sns_toolset)
 

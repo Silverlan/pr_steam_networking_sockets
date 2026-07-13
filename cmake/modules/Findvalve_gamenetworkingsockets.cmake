@@ -11,7 +11,7 @@ find_path(${PCK}_INCLUDE_DIR
 )
 
 find_library(${PCK}_LIBRARY
-  NAMES GameNetworkingSockets
+  NAMES GameNetworkingSockets GameNetworkingSockets_s
   HINTS
     ${PRAGMA_DEPS_DIR}/GameNetworkingSockets/lib
 )
